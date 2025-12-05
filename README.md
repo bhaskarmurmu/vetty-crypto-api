@@ -27,7 +27,7 @@ Python REST API for tracking cryptocurrency market data. Built with FastAPI, thi
 
 ```bash
 # Clone the repository
-git clone <repository-url>
+git clone https://github.com/bhaskarmurmu/vetty-crypto-api
 cd vetty-crypto-api
 
 # Create virtual env
@@ -39,8 +39,7 @@ pip install -r requirements.txt
 
 # Run server
 uvicorn app.main:app --reload
-
-
+```
 
 The API will be available at http://127.0.0.1:8000.
 
@@ -48,20 +47,22 @@ The API will be available at http://127.0.0.1:8000.
 
 Environment Variables: The app runs with default settings for development. To override, create a .env file:
 
+```bash
 SECRET_KEY=your_secret_key
 COINGECKO_BASE_URL=[https://api.coingecko.com/api/v3](https://api.coingecko.com/api/v3)
-
+```
 
 
 2. Docker Execution
 To run the application in an isolated container:
 
+```bash
 # Build image
 docker build -t vetty-api .
 
 # Run container (maps port 8000)
 docker run -p 8000:8000 vetty-api
-
+```
 
 
 Documentation
@@ -84,15 +85,18 @@ Quick Auth Test:
 Testing
 Unit tests cover >90% of the codebase, including service logic and router responses.
 
+```bash
 # Run tests
 pytest
 
 # Generate coverage report
 pytest --cov=app tests/
-
+```
 
 
 Project Structure
+
+```bash
 vetty-crypto-api/
 ├── app/
 │   ├── routers/       # Route handlers (Coins, Health)
@@ -106,3 +110,4 @@ vetty-crypto-api/
 ├── Dockerfile         # Container definition
 ├── README.md          # Project documentation
 └── requirements.txt   # Dependency list
+```
